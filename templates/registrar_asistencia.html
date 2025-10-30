@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="h4 mb-3">Registrar Asistencia</h2>
+<form method="post" class="card p-3 shadow-sm">
+    <div class="mb-3">
+        <label class="form-label">Materia</label>
+        <select name="materia" class="form-select" required>
+            {% for m in materias %}
+            <option value="{{ m.id }}">{{ m.nombre }} ({{ m.docente }}, {{ m.grupo }})</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Estudiante</label>
+        <select name="estudiante" class="form-select" required>
+            {% for e in estudiantes %}
+            <option value="{{ e.id }}">{{ e.nombre }} - {{ e.carrera }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <input type="date" name="fecha" value="{{ hoy }}" class="form-control" required>
+    </div>
+
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" name="presente" id="presente" checked>
+        <label class="form-check-label" for="presente">Presente</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Registrar</button>
+</form>
+{% endblock %}

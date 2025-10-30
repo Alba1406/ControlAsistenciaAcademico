@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h4 mb-0">Registro de Asistencias</h2>
+  <div>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('exportar_csv') }}">Exportar CSV</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('listar_materias') }}">Exportar PDF por materia</a>
+  </div>
+</div>
+
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Materia</th>
+            <th>Estudiante</th>
+            <th>Fecha</th>
+            <th>Presente</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in asistencias %}
+        <tr>
+            <td>{{ a.materia }}</td>
+            <td>{{ a.estudiante }}</td>
+            <td>{{ a.fecha }}</td>
+            <td>{{ 'Sí' if a.presente else 'No' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center">No hay registros.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

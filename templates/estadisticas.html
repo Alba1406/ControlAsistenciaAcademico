@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="h4 mb-3">Estadísticas de Asistencia</h2>
+
+<div class="row">
+  <div class="col-lg-6 mb-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Tabla de estadísticas</h5>
+        <div class="table-responsive">
+        <table class="table table-sm">
+            <thead>
+                <tr>
+                    <th>Estudiante</th>
+                    <th>Materia</th>
+                    <th>Clases</th>
+                    <th>Asistió</th>
+                    <th>% Asistencia</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in stats %}
+                <tr>
+                    <td>{{ s.estudiante }}</td>
+                    <td>{{ s.materia }}</td>
+                    <td>{{ s.total_clases }}</td>
+                    <td>{{ s.asistencias }}</td>
+                    <td>{{ s.porcentaje }}%</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-center">Sin datos.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6 mb-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Gráfica: porcentaje de asistencia por materia</h5>
+        
+        <img src="{{ url_for('estadisticas_materias') }}" alt="Gráfica por materia" class="img-fluid">
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
